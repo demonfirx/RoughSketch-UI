@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoughSketch UI — Hand-drawn Wireframes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="app-header">
+    <h1>✏️ RoughSketch<span>UI</span></h1>
+    <div class="header-actions">
+      <button id="btn-clear" title="Clear Canvas">🗑️ Clear</button>
+      <button id="btn-export" title="Export as PNG">📥 Export PNG</button>
+      <div class="dropdown">
+        <button id="btn-templates">📋 Templates ▾</button>
+        <div class="dropdown-menu" id="template-menu">
+          <button data-template="login">Login Page</button>
+          <button data-template="dashboard">Dashboard</button>
+          <button data-template="landing">Landing Page</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="app-container">
+    <aside id="toolbar">
+      <h3>Tools</h3>
+      <div class="tool-group">
+        <button class="tool-btn active" data-tool="select" title="Select / Move">🔘 Select</button>
+        <button class="tool-btn" data-tool="rectangle" title="Rectangle">▭ Rect</button>
+        <button class="tool-btn" data-tool="circle" title="Circle">◯ Circle</button>
+        <button class="tool-btn" data-tool="line" title="Line">╱ Line</button>
+        <button class="tool-btn" data-tool="arrow" title="Arrow">➜ Arrow</button>
+        <button class="tool-btn" data-tool="text" title="Text">𝐓 Text</button>
+        <button class="tool-btn" data-tool="image" title="Image Placeholder">🖼 Image</button>
+      </div>
+
+      <h3>Colors</h3>
+      <div id="color-palette">
+        <button class="color-swatch active" data-color="#2c3e50" style="background:#2c3e50" title="Dark"></button>
+        <button class="color-swatch" data-color="#e74c3c" style="background:#e74c3c" title="Red"></button>
+        <button class="color-swatch" data-color="#3498db" style="background:#3498db" title="Blue"></button>
+        <button class="color-swatch" data-color="#2ecc71" style="background:#2ecc71" title="Green"></button>
+        <button class="color-swatch" data-color="#f39c12" style="background:#f39c12" title="Orange"></button>
+        <button class="color-swatch" data-color="#9b59b6" style="background:#9b59b6" title="Purple"></button>
+        <button class="color-swatch" data-color="#1abc9c" style="background:#1abc9c" title="Teal"></button>
+        <button class="color-swatch" data-color="#e91e63" style="background:#e91e63" title="Pink"></button>
+      </div>
+
+      <h3>Fill</h3>
+      <div id="fill-palette">
+        <button class="color-swatch active" data-fill="transparent" style="background:transparent;border:2px dashed #999" title="No Fill"></button>
+        <button class="color-swatch" data-fill="#ffeaa7" style="background:#ffeaa7" title="Yellow"></button>
+        <button class="color-swatch" data-fill="#dfe6e9" style="background:#dfe6e9" title="Gray"></button>
+        <button class="color-swatch" data-fill="#a29bfe" style="background:#a29bfe" title="Lavender"></button>
+        <button class="color-swatch" data-fill="#fab1a0" style="background:#fab1a0" title="Salmon"></button>
+        <button class="color-swatch" data-fill="#55efc4" style="background:#55efc4" title="Mint"></button>
+        <button class="color-swatch" data-fill="#74b9ff" style="background:#74b9ff" title="Sky"></button>
+        <button class="color-swatch" data-fill="#fd79a8" style="background:#fd79a8" title="Rose"></button>
+      </div>
+
+      <h3>Stroke</h3>
+      <div id="stroke-width">
+        <button class="stroke-btn active" data-stroke="1">Thin</button>
+        <button class="stroke-btn" data-stroke="2">Medium</button>
+        <button class="stroke-btn" data-stroke="4">Thick</button>
+      </div>
+    </aside>
+
+    <main id="canvas-wrapper">
+      <svg id="rough-canvas"></svg>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
